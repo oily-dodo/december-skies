@@ -5,7 +5,7 @@ import { sceneFor, type Variant } from './scene'
 
 // A night scene, so the look is dark in both of the app's modes.
 const { theme, problems } = makeColors({
-  label: 'Winter village',
+  label: 'December Skies',
   only: 'dark',
   roles: { accent: '#e8a94f', danger: '#e07a70', success: '#86b98a', warning: '#d9a441', pro: '#a99ad6' },
   dark: {
@@ -25,7 +25,7 @@ const { theme, problems } = makeColors({
 
 const LOOK: ThemeSetArgs = {
   colors: theme,
-  backdrop: { scene: 'winter-village', glass: { blur: 7, tint: '#08111f', opacity: 0.6 } },
+  backdrop: { scene: 'december-skies', glass: { blur: 7, tint: '#08111f', opacity: 0.6 } },
 }
 
 // See-through backing under the words: the scene shows, and the text stays clear.

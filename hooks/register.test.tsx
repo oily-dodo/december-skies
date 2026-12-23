@@ -1,10 +1,10 @@
 import { expect, test } from 'claude-code/testing'
 
 const BACKDROP = {
-  plugin: 'winter-village',
+  plugin: 'december-skies',
   component: 'Backdrop',
   requestId: 'backdrop',
-  props: { scene: 'winter-village', plugin: 'winter-village', glass: false },
+  props: { scene: 'december-skies', plugin: 'december-skies', glass: false },
   surface: 'desktop',
 } as const
 

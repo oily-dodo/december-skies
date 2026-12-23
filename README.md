@@ -1,4 +1,4 @@
-# winter-village
+# december-skies
 
 A Claude Code mod that puts a snowy, moonlit village behind your conversation in
 the desktop app: mountains, lit cottages, a stone bridge and a log cabin framed
@@ -14,13 +14,13 @@ it by itself.
 In a Claude Code session, desktop app or terminal:
 
 ```
-/plugin install winter-village --marketplace oily-dodo/claude-mods
+/plugin install december-skies --marketplace oily-dodo/claude-mods
 ```
 
 Or from a shell:
 
 ```bash
-claude plugin install winter-village --marketplace oily-dodo/claude-mods
+claude plugin install december-skies --marketplace oily-dodo/claude-mods
 ```
 
 Start a new session afterwards to see it.
