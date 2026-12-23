@@ -47,7 +47,8 @@ which model it is running, to choose the scene.
 The colors and behavior are in `hooks/register.tsx`, and the drawing is in
 `hooks/scene.ts`:
 
-- **Readability:** the `glass` blur and opacity in `LOOK`.
+- **Readability:** `glass` in `LOOK`, the message backing in `STYLE` and the
+  middle shade in `VEIL`.
 - **Which model gets which scene:** `variantFor`.
 - **Speeds:** the `animation-duration` values and `drift` rule in `scene.ts`.
 

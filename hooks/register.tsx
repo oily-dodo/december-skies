@@ -1,4 +1,4 @@
-import type { Register, ThemeSetArgs } from 'claude-code'
+import type { Register, ThemeSetArgs, ThemeStyle } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
 import { sceneFor, type Variant } from './scene'
@@ -25,8 +25,22 @@ const { theme, problems } = makeColors({
 
 const LOOK: ThemeSetArgs = {
   colors: theme,
-  backdrop: { scene: 'winter-village', glass: { blur: 4, opacity: 0.45 } },
+  backdrop: { scene: 'winter-village', glass: { blur: 7, tint: '#08111f', opacity: 0.6 } },
 }
+
+// See-through backing under the words: the scene shows, and the text stays clear.
+const STYLE: ThemeStyle = {
+  AssistantMessage: { color: '#f6f9fd', backgroundColor: '#0b1523a8', radius: 12, paddingX: 16, paddingY: 12 },
+  UserMessage: { color: '#ffffff', backgroundColor: '#21344fbf', radius: 12 },
+  ToolUse: { color: '#dde6f2', backgroundColor: '#0b152399', radius: 8, paddingX: 8 },
+}
+
+// Shades the middle of the scene, where the conversation sits, and leaves the edges clear.
+const VEIL =
+  '<defs><linearGradient id="veil" x1="0" y1="0" x2="1" y2="0">' +
+  '<stop offset="0" stop-color="#050c17" stop-opacity="0"/><stop offset="0.24" stop-color="#050c17" stop-opacity="0.55"/>' +
+  '<stop offset="0.76" stop-color="#050c17" stop-opacity="0.55"/><stop offset="1" stop-color="#050c17" stop-opacity="0"/>' +
+  '</linearGradient></defs><rect width="1600" height="900" fill="url(#veil)"/></svg>'
 
 const ALT: Record<Variant, string> = {
   haiku: 'A quiet snowy village under a pale moon',
@@ -55,7 +69,8 @@ export const register: Register = on => {
       $.ui.toast(unpainted)
     }
     variant = variantFor(await $.session.model())
-    const set = await $.theme.set(LOOK)
+    // An older app refuses `style`; it still gets the colors and the scene.
+    const set = await $.theme.set({ ...LOOK, style: STYLE }).catch(() => $.theme.set(LOOK))
 
     if (!set.isDrawn) {
       $.ui.status(set.reason)
@@ -93,7 +108,7 @@ export const register: Register = on => {
     }
 
     const { Svg } = $.ui.resolve(e)
-    const scene = scenes.get(variant) ?? sceneFor(variant)
+    const scene = scenes.get(variant) ?? sceneFor(variant).replace('</svg>', VEIL)
     scenes.set(variant, scene)
 
     return <Svg source={scene} alt={ALT[variant]} isInteractive={false} />
